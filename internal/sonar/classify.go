@@ -26,7 +26,7 @@ func ClassifyOutcome(err error) string {
 	if err == nil {
 		return "ok"
 	}
-	if err == ErrRetryable {
+	if IsRetryable(err) {
 		return "retry"
 	}
 	return "terminal"
